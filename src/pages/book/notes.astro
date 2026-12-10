@@ -1,0 +1,169 @@
+---
+import Base from '../../layouts/Base.astro';
+
+// 預覽稿（2026-12-11）：書前 QR Code 與印刷網址指向本頁，尚未上線。
+const PDF = '/docs/ai-talentech-notes.pdf';
+const UPDATED = '2026 年 11 月 24 日';
+
+const chapters = [
+  { no: '第一章', title: '覺醒：泰勒主義的終結', page: 2 },
+  { no: '第二章', title: '演化：三十年與奇點', page: 4 },
+  { no: '第三章', title: '源頭：人才供應鏈工程', page: 6 },
+  { no: '第四章', title: 'AI TalenTech 動力學', page: 7 },
+  { no: '第五章', title: '選：演算法識人', page: 8 },
+  { no: '第六章', title: '用：技能導向配置', page: 9 },
+  { no: '第七章', title: '育：組織的精準培養', page: 11 },
+  { no: '第八章', title: '留：體驗至上的預警', page: 13 },
+  { no: '第九章', title: '學：員工的自主賦能', page: 14 },
+  { no: '第十章', title: '效：人機協作生產力', page: 16 },
+  { no: '第十一章', title: '從痛點到轉型', page: 18 },
+  { no: '第十二章', title: 'AI TalenTech 未來', page: 19 },
+];
+---
+
+<Base
+  title="全書資料來源與註釋｜AI TalenTech：人才科技的職場革命"
+  description="《AI TalenTech：人才科技的職場革命》第一至第十二章的資料來源與註釋 PDF 下載。依書中註號查找，點選書目可開啟原始來源。"
+  ogImage="/images/book/cover.jpg"
+>
+  <section class="nt-hero">
+    <div class="container nt-grid">
+      <div class="fade-up">
+        <a href="/book/" class="nt-back">← AI TalenTech：人才科技的職場革命</a>
+        <span class="section-label nt-label">Notes &amp; Sources</span>
+        <h1>全書資料來源與註釋</h1>
+        <p class="nt-lead">
+          收錄第一至第十二章的完整書目與網址。正文的上標數字就是註號：先找到章名，再依註號查找，點選書目即可開啟原始來源。
+        </p>
+        <div class="nt-cta">
+          <a href={PDF} class="btn btn-primary" target="_blank" rel="noopener" data-track="notes_pdf">下載註釋 PDF →</a>
+          <span class="nt-meta">PDF・19 頁・約 1.8 MB・更新於 {UPDATED}</span>
+        </div>
+      </div>
+      <a href={PDF} target="_blank" rel="noopener" class="nt-cover fade-up" aria-label="下載註釋 PDF">
+        <img src="/images/book/cover.jpg" alt="《AI TalenTech：人才科技的職場革命》封面" width="776" height="1100" />
+      </a>
+    </div>
+  </section>
+
+  <section class="nt-section">
+    <div class="container">
+      <h2 class="nt-h2">各章註釋位置</h2>
+      <p class="nt-desc">點選章名，直接開啟 PDF 中該章的頁面。</p>
+      <ol class="nt-list">
+        {chapters.map((c) => (
+          <li>
+            <a href={`${PDF}#page=${c.page}`} target="_blank" rel="noopener">
+              <span class="nt-no">{c.no}</span>
+              <span class="nt-title">{c.title}</span>
+              <span class="nt-page">p.{c.page}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <p class="nt-foot">
+        網路來源可能移動或下架。如果連結失效，可以來信 <a href="mailto:service@aittlabs.org">service@aittlabs.org</a> 告訴我們，修正後會更新這份 PDF。
+      </p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('a[href^="/docs/ai-talentech-notes.pdf"]').forEach((a) => {
+    a.addEventListener('click', () => {
+      const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+      w.gtag?.('event', 'file_download', { file_name: 'ai-talentech-notes.pdf', link_url: a.href });
+    });
+  });
+</script>
+
+<style>
+  .nt-hero {
+    padding: 8rem 0 4rem;
+    background: radial-gradient(ellipse at 80% 30%, rgba(59, 130, 246, 0.12), transparent 60%);
+  }
+  .nt-grid {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 3.5rem;
+    align-items: center;
+  }
+  .nt-back {
+    display: block;
+    color: var(--text-dim);
+    font-size: 0.92rem;
+    margin-bottom: 1.5rem;
+  }
+  .nt-back:hover { color: var(--accent-light); }
+  .nt-label { display: block; }
+  .nt-hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    font-weight: 800;
+    margin-bottom: 1rem;
+  }
+  .nt-lead {
+    color: var(--text-dim);
+    font-size: 1.08rem;
+    max-width: 620px;
+    text-align: justify;
+    margin-bottom: 2rem;
+  }
+  .nt-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+  .nt-meta { color: var(--text-muted); font-size: 0.9rem; }
+  .nt-cover img {
+    width: 100%;
+    height: auto;
+    border-radius: 3px 8px 8px 3px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  }
+
+  .nt-section { padding: 3rem 0 6rem; }
+  .nt-h2 { font-size: 1.4rem; margin-bottom: 0.4rem; }
+  .nt-desc { color: var(--text-dim); margin-bottom: 1.5rem; }
+  .nt-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem 1.5rem;
+  }
+  .nt-list a {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.9rem 1.2rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: border-color var(--transition);
+  }
+  .nt-list a:hover { border-color: var(--accent); }
+  .nt-no {
+    color: var(--gold);
+    font-size: 0.9rem;
+    min-width: 4.5rem;
+  }
+  .nt-title { flex: 1; }
+  .nt-page {
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+  .nt-foot {
+    margin-top: 2rem;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+  .nt-foot a { color: var(--accent-light); }
+
+  @media (max-width: 760px) {
+    .nt-grid { grid-template-columns: 1fr; }
+    .nt-cover { display: none; }
+    .nt-list { grid-template-columns: 1fr; }
+  }
+</style>

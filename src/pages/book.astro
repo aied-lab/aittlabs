@@ -1,0 +1,763 @@
+---
+import Base from '../layouts/Base.astro';
+
+// 新書書介頁（2026-12-11 上線）。
+const SUBSCRIBE_URL = 'https://aiedlab.substack.com';
+const PREVIEW_URL = 'https://www.patreon.com/c/ai_talentech_labs';
+
+// 各章導讀影片（YouTube 不公開，2026-12-11 上傳）
+const INTRO_VIDEO = 'mAQqCHKegFY';
+const PLAYLIST_URL = 'https://www.youtube.com/playlist?list=PLLLLSKqC6lcE';
+
+const CN = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二'];
+
+const triad = [
+  { key: 'AI', name: 'AI 為劍', role: '加速與突破' },
+  { key: 'Tech', name: '科技為盾', role: '系統與體系' },
+  { key: 'Talent', name: '人才為本', role: '核心與價值' },
+];
+
+const parts = [
+  {
+    no: 'Part 1',
+    title: '問題框架與理論模型',
+    chapters: [
+      { no: '01', video: 'j-ADd9Q8t60', title: '覺醒', sub: '泰勒主義的終結與 AI TalenTech 的誕生' },
+      { no: '02', video: 'WA9ElXHM9pk', title: '演化', sub: '失落的三十年與奇點時刻' },
+      { no: '03', video: 'IHV8bjkzeOM', title: '源頭', sub: '象牙塔的崩解與人才供應鏈逆向工程' },
+      { no: '04', video: 'uXUbWX_FXQ4', title: '系統', sub: 'AI TalenTech 的動力學模型' },
+    ],
+  },
+  {
+    no: 'Part 2',
+    title: '組織應用：選、用、育、留',
+    chapters: [
+      { no: '05', video: 'oDH2-A0b2q4', title: '選（Select）', sub: '演算法驅動的精準識人' },
+      { no: '06', video: 'GIO06sqeBr8', title: '用（Deploy）', sub: '技能導向的動態配置' },
+      { no: '07', video: 'KZGx597Ep-8', title: '育（Develop）', sub: '組織視角的精準培養' },
+      { no: '08', video: '5RNxAKGIO7o', title: '留（Retain）', sub: '體驗至上的預警系統' },
+    ],
+  },
+  {
+    no: 'Part 3',
+    title: '從個人學習到組織績效',
+    chapters: [
+      { no: '09', video: 'J6qPzhh9hJc', title: '學（Learn）', sub: '員工視角的自主賦能' },
+      { no: '10', video: '58rRdydEBZs', title: '效（Perform）', sub: '人機協作的生產力躍升' },
+    ],
+  },
+  {
+    no: 'Part 4',
+    title: '落地實施與未來',
+    chapters: [
+      { no: '11', video: 'G5iz0uLq01o', title: '從痛點到轉型的必經之路', sub: '' },
+      { no: '12', video: 'iNkmqA-tmTs', title: '未來', sub: 'AI TalenTech 的下一步' },
+    ],
+  },
+];
+
+const figures = [
+  { src: '/images/book/fig-4-4.jpg', no: '圖 4-4', title: 'AI TalenTech 成熟度模型', w: 1800, h: 1194 },
+  { src: '/images/book/fig-10-1.jpg', no: '圖 10-1', title: 'HAIER Matrix 人機協作矩陣', w: 1800, h: 1320 },
+  { src: '/images/book/fig-10-3.jpg', no: '圖 10-3', title: 'AOM 整合架構：分工、效益與診斷', w: 1800, h: 1260 },
+];
+
+const readers = [
+  { title: '組織決策者', desc: '執行長、人資長與人才發展主管，要判斷 AI 投資該放在人才生命週期的哪一段。' },
+  { title: '公部門主管', desc: '機關首長與人事主管，要在治理、公平性與預算審查的要求下推動 AI 人才發展。' },
+  { title: '人才發展專業者', desc: '從事培訓、招募與組織發展的專業人員，要把 AI 用進日常工作並說明成效。' },
+];
+
+const tools = [
+  { ch: '第五章 選', name: 'AI Interviewer', desc: 'AI 面試官', href: '/products/' },
+  { ch: '第七章 育', name: 'iCoach360', desc: '高擬真情境模擬教練', href: '/products/' },
+  { ch: '第九章 學', name: 'PPTutor', desc: '簡報提案模擬教練', href: '/products/' },
+  { ch: '第十一章 轉型', name: 'G-RapX', desc: '政府機關 AI Agent 平台', href: '/products/g-rapx/' },
+];
+---
+
+<Base
+  title="新書《AI TalenTech：人才科技的職場革命》"
+  description="廖肇弘新書《AI TalenTech：人才科技的職場革命》：從選才到留才，重新設計 AI 時代的工作。四部十二章，涵蓋人才全生命週期的選用育留學效。"
+  ogImage="/images/book/cover.jpg"
+>
+  <!-- Hero -->
+  <section class="bk-hero">
+    <div class="container bk-hero-grid">
+      <div class="bk-hero-text fade-up">
+        <span class="section-label">New Book · 即將出版</span>
+        <h1>
+          <span class="bk-en">AI TalenTech</span>
+          <span class="bk-zh">人才科技的<span class="highlight">職場革命</span></span>
+        </h1>
+        <p class="bk-tagline">從選才到留才，重新設計 AI 時代的工作</p>
+        <p class="bk-lead">
+          AI TalenTech 是 AI、Talent、Tech 三個領域的交集：以 AI 加速培育 AI 人才及提升 AI 人力資本的各種創新科技系統與體系。
+          這本書以接近三十年的人才發展現場經驗，說明組織如何把 AI 用在人才全生命週期的選、用、育、留、學、效。
+        </p>
+        <p class="bk-author">廖肇弘 著</p>
+        <div class="bk-cta">
+          <a href="#subscribe" class="btn btn-primary">訂閱連載與新書通知 →</a>
+          <a href={PREVIEW_URL} class="btn btn-outline" target="_blank" rel="noopener">免費試讀序章</a>
+        </div>
+      </div>
+      <div class="bk-cover fade-up">
+        <img src="/images/book/cover.jpg" alt="《AI TalenTech：人才科技的職場革命》封面，廖肇弘著" width="776" height="1100" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Intro video -->
+  <section class="bk-section bk-video">
+    <div class="container bk-video-grid">
+      <div>
+        <span class="section-label">3-Minute Intro</span>
+        <h2 class="section-title">為何寫<span class="highlight">這本書</span></h2>
+        <p class="section-desc">從小學三年級暑假自學程式設計，到接近三十年的人才發展現場；疫情與生成式 AI 如何促成這本書，以及全書十二章的地圖。</p>
+        <p class="bk-video-more">每一章都有一支約三分鐘的導讀影片，可在下方目錄點選觀看，或<a href={PLAYLIST_URL} target="_blank" rel="noopener">在 YouTube 連續播放全部 13 支 →</a></p>
+      </div>
+      <div class="bk-video-frame">
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${INTRO_VIDEO}?rel=0`}
+          title="AI TalenTech 全書導讀｜第零章 為何撰寫本書"
+          loading="lazy"
+          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Framework -->
+  <section class="bk-section bk-alt">
+    <div class="container">
+      <span class="section-label">Core Framework</span>
+      <h2 class="section-title">AI 為劍、科技為盾、<span class="highlight">人才為本</span></h2>
+      <p class="section-desc">全書的戰略鐵三角。AI 帶來加速與突破，科技提供系統與體系，人才是核心與價值所在。</p>
+      <div class="bk-frame">
+        <figure class="bk-fig">
+          <button class="bk-fig-img" data-zoom="/images/book/fig-1-2.jpg" aria-label="放大檢視：圖 1-2 AI TalenTech 概念模型">
+            <img src="/images/book/fig-1-2.jpg" alt="圖 1-2　AI TalenTech 概念模型：AI 為劍、科技為盾、人才為本三圈交集" loading="lazy" width="1800" height="1584" />
+          </button>
+          <figcaption><span>圖 1-2</span>AI TalenTech 概念模型</figcaption>
+        </figure>
+        <div class="bk-frame-side">
+          <div class="bk-triad">
+            {triad.map((t) => (
+              <div class="card bk-triad-card">
+                <span class="bk-triad-key">{t.key}</span>
+                <h3>{t.name}</h3>
+                <p>{t.role}</p>
+              </div>
+            ))}
+          </div>
+          <div class="bk-formula">
+            <span class="bk-formula-eq">(Talent × Technology)<sup>AI</sup></span>
+            <span class="bk-formula-note">管理哲學：賦能主義</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Figures -->
+  <section class="bk-section">
+    <div class="container">
+      <span class="section-label">Key Frameworks</span>
+      <h2 class="section-title">書中的<span class="highlight">核心圖解</span></h2>
+      <p class="section-desc">從組織成熟度、人機分工，到人機協作的組織管理架構。點選圖片可放大檢視。</p>
+      <div class="bk-figs">
+        {figures.map((f) => (
+          <figure class="bk-fig">
+            <button class="bk-fig-img" data-zoom={f.src} aria-label={`放大檢視：${f.no} ${f.title}`}>
+              <img src={f.src} alt={`${f.no}　${f.title}`} loading="lazy" width={f.w} height={f.h} />
+            </button>
+            <figcaption><span>{f.no}</span>{f.title}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <dialog class="bk-lightbox" id="bk-lightbox">
+    <form method="dialog"><button class="bk-close" aria-label="關閉">×</button></form>
+    <img alt="" />
+  </dialog>
+
+  <dialog class="bk-player" id="bk-player">
+    <div class="bk-player-head">
+      <span class="bk-player-title"></span>
+      <form method="dialog"><button class="bk-close bk-player-close" aria-label="關閉">×</button></form>
+    </div>
+    <div class="bk-video-frame"></div>
+  </dialog>
+
+  <!-- Contents -->
+  <section class="bk-section bk-alt">
+    <div class="container">
+      <span class="section-label">Contents</span>
+      <h2 class="section-title">四部十二章</h2>
+      <p class="section-desc">從問題框架與理論模型出發，依序進入組織應用、個人學習與組織績效，最後談落地實施與未來。每章附一支約三分鐘的導讀影片。</p>
+      <div class="bk-parts">
+        {parts.map((p) => (
+          <div class="bk-part">
+            <div class="bk-part-head">
+              <span class="bk-part-no">{p.no}</span>
+              <h3>{p.title}</h3>
+            </div>
+            <ol class="bk-chapters">
+              {p.chapters.map((c) => (
+                <li>
+                  <span class="bk-ch-no">{c.no}</span>
+                  <span class="bk-ch-title">
+                    <strong>{c.title}</strong>
+                    {c.sub && <span>{c.sub}</span>}
+                    {c.video && (
+                      <button class="bk-ch-play" data-video={c.video} data-title={`第${CN[Number(c.no)]}章　${c.title}${c.sub ? '：' + c.sub : ''}`}>
+                        ▶ 3 分鐘導讀
+                      </button>
+                    )}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Readers -->
+  <section class="bk-section">
+    <div class="container">
+      <span class="section-label">For Readers</span>
+      <h2 class="section-title">寫給企業與公部門的人才決策者</h2>
+      <div class="bk-readers">
+        {readers.map((r) => (
+          <div class="card">
+            <h3>{r.title}</h3>
+            <p>{r.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Tools -->
+  <section class="bk-section bk-alt">
+    <div class="container">
+      <span class="section-label">From Book to Practice</span>
+      <h2 class="section-title">書中的方法，已經做成<span class="highlight">可用的工具</span></h2>
+      <p class="section-desc">四個章節以 AI TalenTech Labs 開發的系統為例，說明方法如何在組織裡實際運作。</p>
+      <div class="bk-tools">
+        {tools.map((t) => (
+          <a href={t.href} class="card bk-tool">
+            <span class="bk-tool-ch">{t.ch}</span>
+            <h3>{t.name}</h3>
+            <p>{t.desc}</p>
+            <span class="bk-tool-link">了解產品 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Resources -->
+  <section class="bk-section">
+    <div class="container">
+      <span class="section-label">Reader Resources</span>
+      <h2 class="section-title">讀者資源</h2>
+      <div class="bk-resources">
+        <a href="/book/notes/" class="card bk-res">
+          <span class="bk-soon bk-open">已開放下載</span>
+          <h3>全書資料來源與註釋</h3>
+          <p>正文以上標註號標示出處，完整書目與網址另成一冊，供讀者下載查閱。</p>
+          <span class="bk-tool-link">前往下載 →</span>
+        </a>
+        <a href={PLAYLIST_URL} class="card bk-res" target="_blank" rel="noopener">
+          <span class="bk-soon bk-open">影片已上線</span>
+          <h3>各章導讀影片與投影片</h3>
+          <p>序章與十二章各一支約三分鐘的導讀影片，適合讀書會、內部培訓與課堂使用；各章投影片陸續上架。</p>
+          <span class="bk-tool-link">YouTube 播放清單 →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Author -->
+  <section class="bk-section bk-alt">
+    <div class="container bk-author-grid">
+      <img src="/images/founder.jpg" alt="廖肇弘" class="bk-author-photo" loading="lazy" />
+      <div>
+        <span class="section-label">About the Author</span>
+        <h2 class="section-title">廖肇弘 <span class="bk-author-en">Dr. John Liao</span></h2>
+        <p class="bk-author-role">AI TalenTech Labs（AI 人才科技實驗室）創辦人</p>
+        <p>1997 年踏入教育科技領域，接近三十年來始終在做同一件事：用科技的力量，讓人變得更強。曾任職科技研究機構、政府智庫與大學，在大學服務十餘年，擔任產學合作主管，並在大學部、碩士班、EMBA 與 DBA 博士班任教；也是 Microsoft、IBM、PwC、華為等全球 500 大企業的顧問與講師。</p>
+        <p>2009 年發起教育部青年發展署 U-start 創新創業計畫；2017 年主持 DIGI+ Talent 跨域數位人才加速躍升計畫，2018 年與團隊共同獲頒美國 ATD 人才發展創新獎。2025 年起投入 AI 政府領航人才發展計畫，培訓成果榮獲 2026 年 Brandon Hall Group 卓越行動獎學習與發展類別金牌獎。</p>
+        <a href="/about/" class="bk-more">完整介紹 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="bk-section bk-final" id="subscribe">
+    <div class="container">
+      <h2 class="section-title">訂閱連載與新書通知</h2>
+      <p>上市前每週一在 Substack 連載書中內容；上市日期、購書通路與讀者資源開放時，也會第一時間通知你。</p>
+      <iframe
+        class="bk-substack"
+        src={`${SUBSCRIBE_URL}/embed`}
+        title="訂閱 AI TalenTech Labs 電子報（Substack）"
+        loading="lazy"
+        scrolling="no"
+      ></iframe>
+      <p class="bk-substack-alt">表單無法顯示時，請<a href={SUBSCRIBE_URL} target="_blank" rel="noopener">直接前往 Substack 訂閱 →</a></p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const dlg = document.getElementById('bk-lightbox') as HTMLDialogElement | null;
+  const img = dlg?.querySelector('img');
+  document.querySelectorAll<HTMLElement>('[data-zoom]').forEach((el) => {
+    el.addEventListener('click', () => {
+      if (!dlg || !img) return;
+      img.src = el.dataset.zoom!;
+      img.alt = el.querySelector('img')?.alt ?? '';
+      dlg.showModal();
+    });
+  });
+  dlg?.addEventListener('click', (e) => {
+    if (e.target === dlg) dlg.close();
+  });
+
+  const player = document.getElementById('bk-player') as HTMLDialogElement | null;
+  const frame = player?.querySelector<HTMLElement>('.bk-video-frame');
+  const ptitle = player?.querySelector<HTMLElement>('.bk-player-title');
+  document.querySelectorAll<HTMLElement>('[data-video]').forEach((el) => {
+    el.addEventListener('click', () => {
+      if (!player || !frame) return;
+      const t = el.dataset.title ?? '';
+      if (ptitle) ptitle.textContent = t;
+      const ifr = document.createElement('iframe');
+      ifr.src = `https://www.youtube-nocookie.com/embed/${el.dataset.video}?autoplay=1&rel=0`;
+      ifr.title = `AI TalenTech 全書導讀｜${t}`;
+      ifr.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      ifr.allowFullscreen = true;
+      frame.replaceChildren(ifr);
+      player.showModal();
+      if (typeof (window as any).gtag === 'function') {
+        (window as any).gtag('event', 'video_open', { video_id: el.dataset.video, video_title: t });
+      }
+    });
+  });
+  player?.addEventListener('close', () => frame?.replaceChildren());
+  player?.addEventListener('click', (e) => {
+    if (e.target === player) player.close();
+  });
+</script>
+
+<style>
+  .bk-figs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
+    align-items: start;
+  }
+  .bk-fig { margin: 0; }
+  .bk-fig-img {
+    display: block;
+    width: 100%;
+    padding: 1.25rem;
+    background: #fff;
+    border: none;
+    border-radius: var(--radius-lg);
+    cursor: zoom-in;
+    transition: transform var(--transition), box-shadow var(--transition);
+  }
+  .bk-fig-img:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  }
+  .bk-fig-img img { width: 100%; height: auto; }
+  .bk-fig figcaption {
+    margin-top: 0.85rem;
+    color: var(--text-dim);
+    font-size: 0.95rem;
+  }
+  .bk-fig figcaption span {
+    font-family: var(--font-mono);
+    color: var(--gold);
+    margin-right: 0.6rem;
+  }
+  .bk-lightbox {
+    max-width: min(1200px, 94vw);
+    max-height: 92vh;
+    padding: 1rem;
+    border: none;
+    border-radius: var(--radius-lg);
+    background: #fff;
+    margin: auto;
+  }
+  .bk-lightbox::backdrop { background: rgba(5, 10, 20, 0.85); }
+  .bk-lightbox img { max-height: calc(92vh - 2rem); width: auto; margin: 0 auto; }
+  .bk-close {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.6rem;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    line-height: 1;
+    color: #334155;
+    cursor: pointer;
+  }
+  .bk-substack {
+    display: block;
+    width: min(480px, 100%);
+    height: 320px;
+    margin: 1.5rem auto 0;
+    border: 0;
+    border-radius: var(--radius-lg);
+    background: #fff;
+  }
+  .bk-substack-alt { margin-top: 1rem; font-size: 0.9rem; color: var(--text-dim); }
+  .bk-substack-alt a { color: var(--gold-light); }
+
+  /* 三張圖比例不同：統一外框比例，圖片置中等比縮放 */
+  .bk-figs .bk-fig-img {
+    aspect-ratio: 3 / 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .bk-figs .bk-fig-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  @media (max-width: 960px) {
+    .bk-figs { grid-template-columns: 1fr; }
+  }
+
+  .bk-video-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .bk-video-more { color: var(--text-dim); margin-top: 1rem; }
+  .bk-video-more a { color: var(--gold-light); }
+  .bk-video-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: #000;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  }
+  .bk-video-frame :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .bk-ch-play {
+    align-self: flex-start;
+    margin-top: 0.4rem;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.82rem;
+    color: var(--gold-light);
+    background: rgba(245, 158, 11, 0.08);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background var(--transition);
+  }
+  .bk-ch-play:hover { background: rgba(245, 158, 11, 0.2); }
+  .bk-player {
+    width: min(1000px, 94vw);
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-lg);
+    background: #0b1220;
+    margin: auto;
+    overflow: hidden;
+  }
+  .bk-player::backdrop { background: rgba(5, 10, 20, 0.88); }
+  .bk-player .bk-video-frame { border-radius: 0; box-shadow: none; }
+  .bk-player-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem 0.6rem 0.6rem 1.1rem;
+    color: #e2e8f0;
+    font-size: 0.95rem;
+  }
+  .bk-player-close { position: static; color: #e2e8f0; }
+  @media (max-width: 960px) {
+    .bk-video-grid { grid-template-columns: 1fr; gap: 2rem; }
+  }
+
+  .bk-hero {
+    padding: 8rem 0 5rem;
+    background:
+      radial-gradient(ellipse at 75% 40%, rgba(59, 130, 246, 0.14), transparent 60%),
+      radial-gradient(ellipse at 20% 80%, rgba(245, 158, 11, 0.08), transparent 55%);
+  }
+  .bk-hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .bk-hero h1 {
+    font-family: var(--font-display);
+    line-height: 1.1;
+    margin-bottom: 1.25rem;
+  }
+  .bk-en {
+    display: block;
+    font-size: clamp(2.6rem, 6vw, 4.4rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+  }
+  .bk-zh {
+    display: block;
+    font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+    font-weight: 800;
+    margin-top: 0.4rem;
+  }
+  .bk-tagline {
+    font-size: 1.2rem;
+    color: var(--gold-light);
+    margin-bottom: 1.25rem;
+  }
+  .bk-lead {
+    color: var(--text-dim);
+    font-size: 1.05rem;
+    max-width: 560px;
+    text-align: justify;
+    margin-bottom: 1rem;
+  }
+  .bk-author {
+    font-weight: 600;
+    margin-bottom: 2rem;
+  }
+  .bk-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .bk-cover {
+    justify-self: center;
+    perspective: 1200px;
+    animation-delay: 0.15s;
+  }
+  .bk-cover img {
+    width: min(360px, 100%);
+    height: auto;
+    border-radius: 4px 10px 10px 4px;
+    box-shadow:
+      -6px 0 0 rgba(255, 255, 255, 0.06),
+      0 30px 80px rgba(0, 0, 0, 0.55),
+      0 0 60px rgba(59, 130, 246, 0.18);
+    transform: rotateY(-8deg);
+    transition: transform var(--transition);
+  }
+  .bk-cover img:hover { transform: rotateY(0deg) translateY(-6px); }
+
+  .bk-section { padding: 5.5rem 0; }
+  .bk-alt { background: var(--primary-light); }
+
+  .bk-frame {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  .bk-triad {
+    display: grid;
+    gap: 1rem;
+  }
+  .bk-triad-card {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    align-items: baseline;
+    padding: 1.25rem 1.5rem;
+  }
+  .bk-triad-card h3 { grid-column: 2; }
+  .bk-triad-card p { grid-column: 2; }
+  .bk-triad-key { grid-row: 1 / span 2; }
+  .bk-triad-key {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--accent-light);
+    letter-spacing: 0.12em;
+  }
+  .bk-triad-card h3 {
+    font-size: 1.35rem;
+    margin: 0;
+  }
+  .bk-triad-card p { color: var(--text-dim); }
+  .bk-formula {
+    margin-top: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: 1rem 2rem;
+    padding: 1.75rem;
+    border: 1px solid var(--border-hover);
+    border-radius: var(--radius-lg);
+  }
+  .bk-formula-eq {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    font-weight: 700;
+    color: var(--gold-light);
+  }
+  .bk-formula-eq sup { font-size: 0.55em; color: var(--accent-light); }
+  .bk-formula-note { color: var(--text-dim); }
+
+  .bk-parts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  .bk-part {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem 2rem;
+  }
+  .bk-part-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.85rem;
+    margin-bottom: 1.1rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .bk-part-no {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+  .bk-part-head h3 { font-size: 1.15rem; }
+  .bk-chapters { list-style: none; display: grid; gap: 0.85rem; }
+  .bk-chapters li { display: flex; gap: 1rem; }
+  .bk-ch-no {
+    font-family: var(--font-mono);
+    color: var(--accent-light);
+    font-size: 0.9rem;
+    padding-top: 0.1rem;
+  }
+  .bk-ch-title { display: flex; flex-direction: column; }
+  .bk-ch-title span { color: var(--text-dim); font-size: 0.92rem; }
+
+  .bk-readers,
+  .bk-resources {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .bk-resources { grid-template-columns: repeat(2, 1fr); }
+  .bk-readers h3,
+  .bk-res h3 { margin-bottom: 0.5rem; }
+  .bk-readers p,
+  .bk-res p { color: var(--text-dim); }
+
+  .bk-tools {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+  }
+  .bk-tool { display: flex; flex-direction: column; }
+  .bk-tool-ch {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--gold);
+  }
+  .bk-tool h3 { font-size: 1.3rem; margin: 0.5rem 0 0.3rem; }
+  .bk-tool p { color: var(--text-dim); flex: 1; }
+  .bk-tool-link {
+    margin-top: 1rem;
+    color: var(--accent-light);
+    font-size: 0.9rem;
+  }
+
+  .bk-res { display: flex; flex-direction: column; align-items: flex-start; }
+  .bk-open { background: rgba(20, 184, 166, 0.14) !important; color: var(--teal) !important; }
+  .bk-soon {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.7rem;
+    border-radius: 50px;
+    background: rgba(245, 158, 11, 0.12);
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .bk-author-grid {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 3.5rem;
+    align-items: start;
+  }
+  .bk-author-photo {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-hover);
+  }
+  .bk-author-en {
+    font-size: 0.55em;
+    color: var(--text-dim);
+    font-weight: 500;
+  }
+  .bk-author-role {
+    color: var(--gold-light);
+    margin-bottom: 1.25rem;
+  }
+  .bk-author-grid p:not(.bk-author-role) {
+    color: var(--text-dim);
+    text-align: justify;
+    margin-bottom: 1rem;
+  }
+  .bk-more { color: var(--accent-light); font-weight: 600; }
+
+  .bk-final {
+    text-align: center;
+    background:
+      radial-gradient(ellipse at 50% 100%, rgba(59, 130, 246, 0.16), transparent 65%),
+      var(--primary-light);
+  }
+  .bk-final p {
+    color: var(--text-dim);
+    margin: 0 auto 2rem;
+    max-width: 520px;
+  }
+
+  @media (max-width: 960px) {
+    .bk-hero-grid,
+    .bk-frame,
+    .bk-author-grid { grid-template-columns: 1fr; }
+    .bk-cover { order: -1; }
+    .bk-cover img { width: min(260px, 70vw); }
+    .bk-parts,
+    .bk-resources { grid-template-columns: 1fr; }
+    .bk-tools { grid-template-columns: repeat(2, 1fr); }
+    .bk-readers { grid-template-columns: 1fr; }
+    .bk-author-photo { max-width: 240px; }
+  }
+  @media (max-width: 560px) {
+    .bk-triad,
+    .bk-tools { grid-template-columns: 1fr; }
+  }
+</style>
