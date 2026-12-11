@@ -8,6 +8,7 @@ const PREVIEW_URL = 'https://www.patreon.com/c/ai_talentech_labs';
 // 各章導讀影片（YouTube 不公開，2026-12-11 上傳）
 const INTRO_VIDEO = 'mAQqCHKegFY';
 const PLAYLIST_URL = 'https://www.youtube.com/playlist?list=PLLLLSKqC6lcE';
+const FREE_COURSE_URL = 'https://aitti.online/courses/ai-talentech-book';
 const TOOLKIT_URL = 'https://aitti.online/courses/ai-talentech-toolkit';
 const toolkit = [
   { tag: '選', ch: '第五章', items: [
@@ -161,6 +162,7 @@ const slides = endorsements.flatMap((g) => g.items.map((e) => ({ ...e, group: g.
         <h2 class="section-title">為何寫<span class="highlight">這本書</span></h2>
         <p class="section-desc">從小學三年級暑假自學程式設計，到接近三十年的人才發展現場；疫情與生成式 AI 如何促成這本書，以及全書十二章的地圖。</p>
         <p class="bk-video-more">每一章都有一支約三分鐘的導讀影片，可在下方目錄點選觀看，或<a href={PLAYLIST_URL} target="_blank" rel="noopener">在 YouTube 連續播放全部 13 支 →</a></p>
+        <a href={FREE_COURSE_URL} class="btn btn-primary" target="_blank" rel="noopener">前往免費線上課程 →</a>
       </div>
       <div class="bk-video-frame">
         <iframe
@@ -358,20 +360,22 @@ const slides = endorsements.flatMap((g) => g.items.map((e) => ({ ...e, group: g.
     <div class="container">
       <span class="section-label">Reader Resources</span>
       <h2 class="section-title">讀者資源</h2>
-      <div class="bk-resources">
-        <a href="/book/notes/" class="card bk-res">
-          <span class="bk-soon bk-open">已開放下載</span>
+      <a href={FREE_COURSE_URL} class="bk-course-band" target="_blank" rel="noopener">
+        <div class="bk-course-text">
+          <span class="bk-course-tag">已開放</span>
+          <h3>全書免費線上課程</h3>
+          <p>序章與十二章各一支約 3 分鐘的導讀影片和各章投影片，集中在同一門課，免費註冊即可觀看。</p>
+        </div>
+        <span class="btn btn-primary bk-course-btn">免費上課 →</span>
+      </a>
+      <a href="/book/notes/" class="bk-course-band">
+        <div class="bk-course-text">
+          <span class="bk-course-tag">已開放下載</span>
           <h3>全書資料來源與註釋</h3>
           <p>正文以上標註號標示出處，完整書目與網址另成一冊，供讀者下載查閱。</p>
-          <span class="bk-tool-link">前往下載 →</span>
-        </a>
-        <a href={PLAYLIST_URL} class="card bk-res" target="_blank" rel="noopener">
-          <span class="bk-soon bk-open">影片已上線</span>
-          <h3>各章導讀影片與投影片</h3>
-          <p>序章與十二章各一支約三分鐘的導讀影片，適合讀書會、內部培訓與課堂使用；各章投影片陸續上架。</p>
-          <span class="bk-tool-link">YouTube 播放清單 →</span>
-        </a>
-      </div>
+        </div>
+        <span class="btn btn-primary bk-course-btn">前往下載 →</span>
+      </a>
     </div>
   </section>
 
@@ -817,6 +821,35 @@ const slides = endorsements.flatMap((g) => g.items.map((e) => ({ ...e, group: g.
     gap: 1.5rem;
   }
   .bk-resources { grid-template-columns: repeat(2, 1fr); }
+  .bk-course-band {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+    padding: 2rem 2.25rem;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(120deg, rgba(59, 130, 246, 0.16), rgba(245, 158, 11, 0.10));
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: inherit;
+    text-decoration: none;
+    transition: transform var(--transition), border-color var(--transition);
+  }
+  .bk-course-band:hover { transform: translateY(-3px); border-color: var(--gold); }
+  .bk-course-tag {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.25rem 0.8rem;
+    border-radius: 50px;
+    color: #111827;
+    background: var(--gold);
+  }
+  .bk-course-text h3 { font-size: 1.45rem; margin: 0.75rem 0 0.4rem; }
+  .bk-course-text p { color: var(--text-dim); max-width: 44rem; }
+  .bk-course-btn { flex: none; white-space: nowrap; }
+  .bk-res .bk-tool-link { margin-top: auto; padding-top: 1rem; }
+  .bk-res p { flex: 1; }
   .bk-readers h3,
   .bk-res h3 { margin-bottom: 0.5rem; }
   .bk-readers p,
@@ -1162,6 +1195,7 @@ const slides = endorsements.flatMap((g) => g.items.map((e) => ({ ...e, group: g.
     .bk-cover img { width: min(260px, 70vw); }
     .bk-parts,
     .bk-resources { grid-template-columns: 1fr; }
+    .bk-course-band { flex-direction: column; align-items: flex-start; padding: 1.5rem; }
     .bk-kit { grid-template-columns: repeat(2, 1fr); }
     .bk-kit-top { grid-template-columns: 1fr; gap: 1.5rem; }
     .bk-kit-panel { padding: 1.75rem; }
