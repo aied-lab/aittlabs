@@ -103,6 +103,22 @@ const tools = [
   { ch: '第九章 學', name: 'PPTutor', desc: '簡報提案模擬教練', href: '/products/' },
   { ch: '第十一章 轉型', name: 'G-RapX', desc: '政府機關 AI Agent 平台', href: '/products/g-rapx/' },
 ];
+
+const endorsements = [
+  { group: '政府', items: [
+    { quote: '實現智慧治理的關鍵，始終在於「人」。', name: '蘇俊榮', titles: ['行政院人事行政總處 人事長'] },
+    { quote: '當同仁有機會在實際業務中運用所學、驗證結果，並將可行的做法與團隊分享，個人的學習便能逐步累積為組織的能力。', name: '廖承威', titles: ['經濟部智慧財產局 局長'] },
+    { quote: '科技的終極目的不是取代人，而是成就人，從監控到賦能、從標準化到個人化、從把人當成本到把人當資本。', name: '王誠明', titles: ['數位發展部 數位政府司 司長'] },
+    { quote: '面對 AI 巨浪，組織最該升級的是人才思維。', name: '廖英掌', titles: ['行政院公務人力學院 副院長'] },
+  ] },
+  { group: '學界與產業', items: [
+    { quote: '本書不僅是一部洞察 AI 時代變局、鞭辟入裡、言之有物的著作，更是一本兼具思想高度、論述深度與實踐力度的行動指南。', name: '何全德', titles: ['國家資通安全研究院 創院院長', '輔仁大學資訊工程系 講座教授'] },
+    { quote: '這不僅是一本寫給人資長或科技主管的工具書，更是一本每一位在 AI 時代帶領團隊的決策者都必讀的「組織進化指南」。', name: '洪維國', titles: ['中華精測科技股份有限公司 董事長', '前中華電信學院 院長'] },
+    { quote: '組織唯有將員工從可替換的「資源」重塑為增值的「資本」，方能築起真正的競爭優勢。', name: '王鵬瑜', titles: ['創智智權管理顧問公司（IP BANK）董事長', '財團法人亞太智慧財產權發展基金會 董事'] },
+    { quote: 'AI 時代真正的贏家，不是擁有最多人工智慧工具的企業，而是最懂得運用人工智慧、持續創造人才價值的組織。', name: '饒達仁', titles: ['東元電機股份有限公司 技術長', '國立清華大學動機系 教授'] },
+  ] },
+];
+const slides = endorsements.flatMap((g) => g.items.map((e) => ({ ...e, group: g.group })));
 ---
 
 <Base
@@ -110,6 +126,7 @@ const tools = [
   description="廖肇弘新書《AI TalenTech：人才科技的職場革命》：從選才到留才，重新設計 AI 時代的工作。四部十二章，涵蓋人才全生命週期的選用育留學效。"
   ogImage="/images/book/cover.jpg"
 >
+  <link slot="head" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet" />
   <!-- Hero -->
   <section class="bk-hero">
     <div class="container bk-hero-grid">
@@ -358,6 +375,42 @@ const tools = [
     </div>
   </section>
 
+  <!-- Endorsements -->
+  <section class="bk-section bk-endorse" id="endorsements">
+    <div class="container">
+      <div class="bk-endorse-head">
+        <span class="bk-endorse-en">Endorsements</span>
+        <h2 class="bk-endorse-title">各界推薦</h2>
+        <p class="bk-endorse-note">依推薦者職稱排列，引文均摘自書中推薦序與推薦語原文</p>
+      </div>
+      <div class="bk-endorse-frame" data-carousel>
+        <span class="bk-corner tl"></span><span class="bk-corner tr"></span><span class="bk-corner bl"></span><span class="bk-corner br"></span>
+        <div class="bk-slides" aria-live="polite">
+          {slides.map((e, i) => (
+            <figure class={`bk-slide${i === 0 ? ' is-active' : ''}`} aria-hidden={i === 0 ? 'false' : 'true'}>
+              <span class="bk-slide-group">{e.group}</span>
+              <span class="bk-quote-mark" aria-hidden="true">“</span>
+              <blockquote>{e.quote}</blockquote>
+              <figcaption>
+                <strong>{e.name}</strong>
+                <span>{e.titles.join('｜')}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <div class="bk-carousel-nav">
+          <button type="button" class="bk-arrow" data-prev aria-label="上一則推薦">‹</button>
+          <div class="bk-dots" role="tablist">
+            {slides.map((e, i) => (
+              <button type="button" class={`bk-dot${i === 0 ? ' is-active' : ''}`} data-go={i} aria-label={`${e.name} 的推薦`}><span>{e.name}</span></button>
+            ))}
+          </div>
+          <button type="button" class="bk-arrow" data-next aria-label="下一則推薦">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Author -->
   <section class="bk-section bk-alt">
     <div class="container bk-author-grid">
@@ -391,6 +444,30 @@ const tools = [
 </Base>
 
 <script>
+  // Endorsement carousel
+  document.querySelectorAll('[data-carousel]').forEach((root) => {
+    const slides = [...root.querySelectorAll('.bk-slide')];
+    const dots = [...root.querySelectorAll('.bk-dot')];
+    let cur = 0;
+    let timer;
+    const show = (n) => {
+      cur = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => { s.classList.toggle('is-active', i === cur); s.setAttribute('aria-hidden', String(i !== cur)); });
+      dots.forEach((d, i) => d.classList.toggle('is-active', i === cur));
+    };
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const start = () => { if (!reduce) { clearInterval(timer); timer = setInterval(() => show(cur + 1), 7000); } };
+    const stop = () => clearInterval(timer);
+    root.querySelector('[data-prev]').addEventListener('click', () => { show(cur - 1); start(); });
+    root.querySelector('[data-next]').addEventListener('click', () => { show(cur + 1); start(); });
+    dots.forEach((d) => d.addEventListener('click', () => { show(Number(d.dataset.go)); start(); }));
+    root.addEventListener('mouseenter', stop);
+    root.addEventListener('mouseleave', start);
+    root.addEventListener('focusin', stop);
+    root.addEventListener('focusout', start);
+    start();
+  });
+
   const dlg = document.getElementById('bk-lightbox') as HTMLDialogElement | null;
   const img = dlg?.querySelector('img');
   document.querySelectorAll<HTMLElement>('[data-zoom]').forEach((el) => {
@@ -745,6 +822,187 @@ const tools = [
   .bk-readers p,
   .bk-res p { color: var(--text-dim); }
 
+  .bk-endorse {
+    --serif: 'Noto Serif TC', 'Songti TC', serif;
+    position: relative;
+    background:
+      radial-gradient(ellipse at 50% -10%, rgba(245, 158, 11, 0.09), transparent 60%),
+      linear-gradient(180deg, #0a1222 0%, #0b1120 100%);
+    border-top: 1px solid rgba(245, 158, 11, 0.12);
+    border-bottom: 1px solid rgba(245, 158, 11, 0.12);
+  }
+  .bk-endorse-head { text-align: center; margin-bottom: 2.75rem; }
+  .bk-endorse-en {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.35rem;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+  }
+  .bk-endorse-title {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(2rem, 4.5vw, 2.9rem);
+    letter-spacing: 0.35em;
+    margin: 0.4rem 0 0.9rem;
+    padding-left: 0.35em;
+    color: var(--text);
+  }
+  .bk-endorse-note {
+    font-family: var(--serif);
+    font-size: 0.92rem;
+    color: var(--text-dim);
+    letter-spacing: 0.06em;
+  }
+  .bk-endorse-note::before,
+  .bk-endorse-note::after {
+    content: '';
+    display: inline-block;
+    width: 2.5rem;
+    height: 1px;
+    margin: 0 0.9rem;
+    vertical-align: middle;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+  .bk-endorse-note::after { background: linear-gradient(90deg, var(--gold), transparent); }
+  .bk-endorse-frame {
+    position: relative;
+    padding: 3.25rem 3rem 3rem;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    outline: 1px solid rgba(245, 158, 11, 0.14);
+    outline-offset: 8px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(245, 158, 11, 0.06), transparent 70%);
+  }
+  .bk-corner {
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    border-color: var(--gold);
+    border-style: solid;
+    border-width: 0;
+  }
+  .bk-corner.tl { top: -5px; left: -5px; border-top-width: 2px; border-left-width: 2px; }
+  .bk-corner.tr { top: -5px; right: -5px; border-top-width: 2px; border-right-width: 2px; }
+  .bk-corner.bl { bottom: -5px; left: -5px; border-bottom-width: 2px; border-left-width: 2px; }
+  .bk-corner.br { bottom: -5px; right: -5px; border-bottom-width: 2px; border-right-width: 2px; }
+  .bk-endorse-frame { max-width: 56rem; margin: 0 auto; padding: 3.5rem 4rem 2.25rem; }
+  .bk-slides { display: grid; }
+  .bk-slide {
+    grid-area: 1 / 1;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 1.1rem;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.45s ease, transform 0.45s ease, visibility 0s linear 0.45s;
+  }
+  .bk-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.6s ease 0.45s, transform 0.6s ease 0.45s, visibility 0s linear 0.45s;
+  }
+  .bk-slide-group {
+    font-family: var(--serif);
+    font-size: 0.85rem;
+    letter-spacing: 0.5em;
+    padding-left: 0.5em;
+    color: var(--gold);
+    opacity: 0.85;
+  }
+  .bk-quote-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4.5rem;
+    line-height: 0.6;
+    height: 1.7rem;
+    background: linear-gradient(180deg, #fde68a, #b7791f);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .bk-slide blockquote {
+    margin: 0;
+    max-width: 40rem;
+    font-family: var(--serif);
+    font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+    line-height: 2;
+    letter-spacing: 0.05em;
+    color: #eef1f6;
+    text-wrap: balance;
+  }
+  .bk-slide figcaption {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    font-family: var(--serif);
+    font-size: 0.88rem;
+    letter-spacing: 0.06em;
+    color: #9aa6b8;
+  }
+  .bk-slide figcaption::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    margin-bottom: 0.85rem;
+    transform: rotate(45deg);
+    background: var(--gold);
+    box-shadow: -18px 18px 0 -2px rgba(245,158,11,0.35), 18px -18px 0 -2px rgba(245,158,11,0.35);
+  }
+  .bk-slide figcaption strong {
+    font-weight: 700;
+    font-size: 1.3rem;
+    letter-spacing: 0.4em;
+    padding-left: 0.4em;
+    background: linear-gradient(180deg, #fff3c4 0%, #f5c451 45%, #b7791f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .bk-carousel-nav {
+    margin-top: 2.25rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(245, 158, 11, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
+  .bk-arrow {
+    width: 2.4rem;
+    height: 2.4rem;
+    flex: none;
+    border-radius: 50%;
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    background: transparent;
+    color: var(--gold);
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .bk-arrow:hover { background: rgba(245, 158, 11, 0.12); }
+  .bk-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem 1.1rem; }
+  .bk-dot {
+    background: none;
+    border: 0;
+    padding: 0.3rem 0;
+    cursor: pointer;
+    font-family: var(--serif);
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    color: #6b7689;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .bk-dot:hover { color: #c9d1dd; }
+  .bk-dot.is-active { color: var(--gold-light); border-bottom-color: var(--gold); }
+
   .bk-tools {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -916,6 +1174,11 @@ const tools = [
     .bk-triad,
     .bk-kit,
     .bk-tools { grid-template-columns: 1fr; }
+    .bk-dots span { font-size: 0; }
+    .bk-dot { width: 9px; height: 9px; padding: 0; border-radius: 50%; background: #3a4558; border: 0; }
+    .bk-dot.is-active { background: var(--gold); }
+    .bk-endorse-frame { padding: 2.75rem 1.25rem 1.75rem; outline-offset: 5px; }
+    .bk-endorse-note::before, .bk-endorse-note::after { display: none; }
     .bk-kit-panel { padding: 1.25rem; }
   }
 </style>
