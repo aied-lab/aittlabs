@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 
 // 新書書介頁（2026-12-11 上線）。
 const SUBSCRIBE_URL = 'https://aiedlab.substack.com';
-const PREVIEW_URL = 'https://www.patreon.com/c/ai_talentech_labs';
 
 // 各章導讀影片（YouTube 不公開，2026-12-11 上傳）
 const INTRO_VIDEO = 'mAQqCHKegFY';
@@ -145,7 +144,7 @@ const slides = endorsements.flatMap((g) => g.items.map((e) => ({ ...e, group: g.
         <p class="bk-author">廖肇弘 著</p>
         <div class="bk-cta">
           <a href="#subscribe" class="btn btn-primary">訂閱連載與新書通知 →</a>
-          <a href={PREVIEW_URL} class="btn btn-outline" target="_blank" rel="noopener">免費試讀序章</a>
+          <a href={FREE_COURSE_URL} class="btn btn-outline" target="_blank" rel="noopener">免費線上課程</a>
         </div>
       </div>
       <div class="bk-cover fade-up">
