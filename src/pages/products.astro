@@ -1,7 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
 
-const products = [
+type Product = {
+  name: string;
+  nameZh: string;
+  desc: string;
+  features: string[];
+  tag: string;
+  color: string;
+  image: string;
+  url?: string; // 有填才顯示「前往」按鈕（新分頁開啟）
+};
+
+const products: Product[] = [
   {
     name: 'AI Interviewer',
     nameZh: 'AI 面試官',
@@ -28,6 +39,7 @@ const products = [
     tag: 'Project Coaching',
     color: 'tag-product',
     image: '/images/icoachgo-screenshot.webp',
+    url: 'https://go.icoach360.cc/',
   },
   {
     name: 'PPTutor',
@@ -48,6 +60,15 @@ const products = [
     image: '/images/systemaster-screenshot.jpg',
   },
   {
+    name: 'iPersonaX',
+    nameZh: '合成人口 Persona 實驗室',
+    desc: '以官方人口統計生成可對話的合成族群與個案分身，在投入資源之前，先模擬方案、政策或產品訊息會得到什麼反應。內建健康促進、教育政策、選舉政見溝通與品牌消費者等研究領域。',
+    features: ['依人口金字塔抽樣合成族群', '個案語音訪談與 AI 焦點座談', '方案模擬與 AI 解讀', '上傳簡報，讓與談者先讀過議題'],
+    tag: 'Persona Simulation',
+    color: 'tag-consulting',
+    image: '/images/ipersonax-screenshot.webp',
+  },
+  {
     name: 'Courstart.ai',
     nameZh: 'AI 智慧課程生成',
     desc: 'AI 全自動智慧生成數位教學內容，從課程架構規劃、教材內容撰寫到多媒體素材製作，一鍵完成高品質數位課程開發，大幅縮短製課時間。',
@@ -64,7 +85,7 @@ const products = [
     <div class="container">
       <span class="section-label">Products</span>
       <h1>AI 人才科技<span class="highlight">產品系列</span></h1>
-      <p>以生成式 AI 驅動的模擬教練與方法論工具，涵蓋面試、領導力訓練、簡報提案、專案陪跑、系統思考與數位課程生成。</p>
+      <p>以生成式 AI 驅動的模擬教練與方法論工具，涵蓋面試、領導力訓練、簡報提案、專案陪跑、系統思考、族群模擬與數位課程生成。</p>
     </div>
   </section>
 
@@ -96,7 +117,12 @@ const products = [
                 <li>{f}</li>
               ))}
             </ul>
-            <a href="/contact/" class="btn btn-primary">預約 Demo →</a>
+            <div class="product-actions">
+              <a href="/contact/" class="btn btn-primary">預約 Demo →</a>
+              {product.url && (
+                <a href={product.url} class="btn btn-outline" target="_blank" rel="noopener noreferrer">前往 {product.name} ↗</a>
+              )}
+            </div>
           </div>
           <div class="product-visual">
             <div class="screenshot-wrapper">
@@ -110,6 +136,15 @@ const products = [
 </Base>
 
 <style>
+  .product-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .product-actions .btn {
+    flex: 1 1 200px;
+    justify-content: center;
+  }
   .flagship { padding: 0 0 2rem; }
   .flagship-card {
     display: grid;

@@ -1,7 +1,18 @@
 ---
 import Base from '../../layouts/Base.astro';
 
-const products = [
+type Product = {
+  name: string;
+  nameZh: string;
+  desc: string;
+  features: string[];
+  tag: string;
+  color: string;
+  image: string;
+  url?: string; // 有填才顯示「前往」按鈕（新分頁開啟）
+};
+
+const products: Product[] = [
   {
     name: 'AI Interviewer',
     nameZh: 'AI 面試官',
@@ -28,6 +39,7 @@ const products = [
     tag: 'Project Coaching',
     color: 'tag-product',
     image: '/images/icoachgo-screenshot.webp',
+    url: 'https://go.icoach360.cc/',
   },
   {
     name: 'PPTutor',
@@ -48,6 +60,15 @@ const products = [
     image: '/images/systemaster-screenshot.jpg',
   },
   {
+    name: 'iPersonaX',
+    nameZh: 'Synthetic Persona Lab',
+    desc: 'Generates conversational synthetic populations and individual personas from official demographic statistics, so you can test how a program, policy or product message will land before committing resources. Ships with health promotion, education policy, campaign messaging and consumer-brand research domains.',
+    features: ['Synthetic cohorts sampled from the population pyramid', 'One-on-one voice interviews and AI focus groups', 'Program simulation with AI interpretation', 'Upload a brief so participants read your issue first'],
+    tag: 'Persona Simulation',
+    color: 'tag-consulting',
+    image: '/images/ipersonax-screenshot.webp',
+  },
+  {
     name: 'Courstart.ai',
     nameZh: 'AI Smart Course Generation',
     desc: 'End-to-end AI generation of digital learning content — from course structure planning to material authoring to multimedia asset production. Build high-quality digital courses with one click and dramatically shorten production time.',
@@ -64,7 +85,7 @@ const products = [
     <div class="container">
       <span class="section-label">Products</span>
       <h1>AI TalenTech <span class="highlight">Product Suite</span></h1>
-      <p>Generative-AI-powered simulation coaches and methodology tools — spanning interviewing, leadership training, pitch presentations, project coaching, systems thinking, and AI course generation.</p>
+      <p>Generative-AI-powered simulation coaches and methodology tools — spanning interviewing, leadership training, pitch presentations, project coaching, systems thinking, persona simulation, and AI course generation.</p>
     </div>
   </section>
 
@@ -82,7 +103,12 @@ const products = [
                 <li>{f}</li>
               ))}
             </ul>
-            <a href="/en/contact/" class="btn btn-primary">Book a Demo →</a>
+            <div class="product-actions">
+              <a href="/en/contact/" class="btn btn-primary">Book a Demo →</a>
+              {product.url && (
+                <a href={product.url} class="btn btn-outline" target="_blank" rel="noopener noreferrer">Visit {product.name} ↗</a>
+              )}
+            </div>
           </div>
           <div class="product-visual">
             <div class="screenshot-wrapper">
@@ -96,6 +122,15 @@ const products = [
 </Base>
 
 <style>
+  .product-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .product-actions .btn {
+    flex: 1 1 200px;
+    justify-content: center;
+  }
   .products-detail {
     padding-bottom: 4rem;
   }
