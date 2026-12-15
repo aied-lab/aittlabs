@@ -39,6 +39,26 @@ const latestNews = (await getNews()).slice(0, 3);
     </div>
   </section>
 
+  <!-- Latest News（來自 src/content/news；沒有任何動態時不顯示） -->
+  {latestNews.length > 0 && (
+    <section class="news-home">
+      <div class="container">
+        <div class="news-home-head">
+          <div>
+            <span class="section-label animate-on-scroll">Latest News</span>
+            <h2 class="section-title animate-on-scroll">最新動態</h2>
+          </div>
+          <a href="/news/" class="news-home-all animate-on-scroll">看全部動態 →</a>
+        </div>
+        <div class="news-home-grid">
+          {latestNews.map((entry) => (
+            <div class="animate-on-scroll"><NewsCard entry={entry} /></div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
   <!-- Products & Services -->
   <section class="services-overview">
     <div class="container">
@@ -105,26 +125,6 @@ const latestNews = (await getNews()).slice(0, 3);
       </div>
     </div>
   </section>
-
-  <!-- Latest News（來自 src/content/news；沒有任何動態時不顯示） -->
-  {latestNews.length > 0 && (
-    <section class="news-home">
-      <div class="container">
-        <div class="news-home-head">
-          <div>
-            <span class="section-label animate-on-scroll">Latest News</span>
-            <h2 class="section-title animate-on-scroll">最新動態</h2>
-          </div>
-          <a href="/news/" class="news-home-all animate-on-scroll">看全部動態 →</a>
-        </div>
-        <div class="news-home-grid">
-          {latestNews.map((entry) => (
-            <div class="animate-on-scroll"><NewsCard entry={entry} /></div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
 
   <!-- Content Hub -->
   <section class="content-hub">
@@ -580,7 +580,7 @@ const latestNews = (await getNews()).slice(0, 3);
 
   /* ===== Latest News ===== */
   .news-home {
-    padding-top: 0; /* 與上方「服務實績」同底色，避免兩段 padding 疊加 */
+    padding-top: 1.5rem; /* 緊接 Hero，同底色；Hero 下方已有留白 */
   }
   .news-home-head {
     display: flex;
