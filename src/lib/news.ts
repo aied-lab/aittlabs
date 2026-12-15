@@ -13,6 +13,7 @@ export const CATEGORIES: Record<NewsCategory, { label: string; en: string }> = {
 // 已知產品：版本更新會自動連回產品頁。其他產品名稱直接顯示 product 欄位原文。
 export const PRODUCTS: Record<string, { name: string; href?: string }> = {
   'g-rapx': { name: 'G-RapX', href: '/products/g-rapx/' },
+  'grx-warroom': { name: 'G-RapX 資安戰情演練系統' },
   'ai-interviewer': { name: 'AI Interviewer' },
   icoach360: { name: 'iCoach360' },
   icoachgo: { name: 'iCoachGo' },
