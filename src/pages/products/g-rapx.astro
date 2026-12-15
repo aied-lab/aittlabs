@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import ProductUpdates from '../../components/ProductUpdates.astro';
 
 const IMG = '/images/g-rapx';
 
@@ -306,6 +307,9 @@ const agencies = ['行政院人事行政總處', '數位發展部', '司法院',
       </ul>
     </div>
   </section>
+
+  <!-- Release notes（來自 src/content/news，category: release, product: g-rapx） -->
+  <ProductUpdates product="g-rapx" />
 
   <!-- Contact form -->
   <section class="gx-section" id="contact">

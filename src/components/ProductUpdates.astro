@@ -1,0 +1,142 @@
+---
+// 產品頁的「更新紀錄」：自動列出最新動態中 category: release 且 product 相符的項目。
+// 沒有任何項目時整個區塊不顯示。
+import { getNews, linkOf, formatDate, isoDate } from '../lib/news';
+
+interface Props {
+  product: string;
+  limit?: number;
+}
+
+const { product, limit = 5 } = Astro.props;
+const all = await getNews((e) => e.data.category === 'release' && e.data.product === product);
+const items = all.slice(0, limit);
+---
+
+{items.length > 0 && (
+  <section class="pu-section">
+    <div class="container">
+      <span class="section-label">Release Notes</span>
+      <h2 class="section-title">更新紀錄</h2>
+      <ol class="pu-list">
+        {items.map((e, i) => {
+          const link = linkOf(e);
+          return (
+            <li class:list={['pu-item', { latest: i === 0 }]}>
+              <div class="pu-marker" aria-hidden="true"></div>
+              <div>
+                <div class="pu-head">
+                  {e.data.version && <span class="pu-version">{e.data.version}</span>}
+                  <time datetime={isoDate(e.data.date)}>{formatDate(e.data.date)}</time>
+                  {i === 0 && <span class="pu-latest">最新</span>}
+                  {e.data.draft && <span class="pu-draft">草稿</span>}
+                </div>
+                <h3>
+                  {link ? (
+                    <a href={link.href} {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{e.data.title}</a>
+                  ) : e.data.title}
+                </h3>
+                <p>{e.data.summary}</p>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+      {all.length > limit && <a class="pu-more" href="/news/#release">查看全部更新 →</a>}
+    </div>
+  </section>
+)}
+
+<style>
+  .pu-section {
+    padding: 5.5rem 0 0; /* 下方緊接聯絡表單區，由它提供上方留白 */
+    border-top: 1px solid var(--border);
+  }
+  .pu-list {
+    list-style: none;
+    position: relative;
+    margin-top: 2rem;
+    max-width: 760px;
+  }
+  .pu-list::before {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 10px;
+    bottom: 10px;
+    width: 1px;
+    background: var(--border-hover);
+  }
+  .pu-item {
+    position: relative;
+    display: flex;
+    gap: 1.25rem;
+    padding-bottom: 1.75rem;
+  }
+  .pu-item:last-child {
+    padding-bottom: 0;
+  }
+  .pu-marker {
+    flex-shrink: 0;
+    width: 11px;
+    height: 11px;
+    margin-top: 7px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 1px solid var(--text-muted);
+    z-index: 1;
+  }
+  .pu-item.latest .pu-marker {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-glow);
+  }
+  .pu-head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .pu-version {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--accent-light);
+    font-weight: 500;
+  }
+  .pu-head time {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  .pu-latest,
+  .pu-draft {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.1rem 0.5rem;
+    border-radius: 4px;
+  }
+  .pu-latest { background: var(--accent); color: #fff; }
+  .pu-draft { background: var(--gold-light); color: #0B1120; }
+  .pu-item h3 {
+    font-size: 1.02rem;
+    font-weight: 700;
+    margin: 0.3rem 0 0.25rem;
+  }
+  .pu-item h3 a:hover {
+    color: var(--accent-light);
+  }
+  .pu-item p {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    line-height: 1.75;
+  }
+  .pu-more {
+    display: inline-block;
+    margin-top: 2rem;
+    color: var(--accent-light);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  @media (max-width: 768px) {
+    .pu-section { padding: 4rem 0 0; }
+  }
+</style>

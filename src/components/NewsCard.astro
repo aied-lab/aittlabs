@@ -1,0 +1,305 @@
+---
+import { CATEGORIES, productName, linkOf, hasBody, formatDate, formatRange, isoDate, type NewsEntry } from '../lib/news';
+
+interface Props {
+  entry: NewsEntry;
+  showCover?: boolean;
+}
+
+const { entry, showCover = true } = Astro.props;
+const d = entry.data;
+const link = linkOf(entry);
+const Tag = link ? 'a' : 'div';
+const linkAttrs = link
+  ? { href: link.href, ...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {}) }
+  : {};
+
+const actionLabel = !link
+  ? null
+  : !hasBody(entry)
+    ? d.link_label ?? (d.category === 'media' ? '閱讀原報導' : link.external ? '前往連結' : '了解更多')
+    : d.category === 'event'
+      ? '查看活動'
+      : '閱讀全文';
+
+// 沒有封面照片時的預設縮圖文字：活動顯示地點、媒體顯示媒體名、版本更新顯示產品與版本。
+const thumbLabel =
+  d.category === 'event'
+    ? d.location ?? CATEGORIES.event.label
+    : d.category === 'media'
+      ? d.source ?? CATEGORIES.media.label
+      : d.category === 'release' && d.product
+        ? `${productName(d.product)}${d.version ? ` ${d.version}` : ''}`
+        : CATEGORIES[d.category].label;
+
+// 活動狀態：建置時先算一次，頁面載入後再由下方 script 依當天日期更新。
+const eventStart = d.event_start ? isoDate(d.event_start) : undefined;
+const eventEnd = d.event_end ? isoDate(d.event_end) : eventStart;
+const today = isoDate(new Date());
+const eventStatus = !eventStart ? null : today < eventStart ? 'upcoming' : today <= eventEnd! ? 'ongoing' : 'past';
+const statusLabel = { upcoming: '即將舉行', ongoing: '進行中', past: '已結束' } as const;
+---
+
+<Tag {...linkAttrs} class:list={['card', 'news-card', { 'is-static': !link }]} data-category={d.category}>
+  {showCover && (d.cover ? (
+    <div class="news-thumb">
+      <img src={d.cover} alt={d.cover_alt ?? d.title} loading="lazy" />
+      {d.cover_credit && <span class="news-credit">照片來源：{d.cover_credit}</span>}
+    </div>
+  ) : (
+    <div class={`news-thumb news-thumb-fallback fb-${d.category}`} aria-hidden="true">
+      <svg class="fb-icon" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        {d.category === 'event' && <><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></>}
+        {d.category === 'media' && <><path d="M4 4h13v16H6a2 2 0 0 1-2-2z"/><path d="M17 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3"/></>}
+        {d.category === 'release' && <><path d="M12 2l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/></>}
+        {d.category === 'announcement' && <><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a3 3 0 0 1 0 6M19 6a7 7 0 0 1 0 12"/></>}
+      </svg>
+      <span class="fb-label">{thumbLabel}</span>
+      <span class="fb-brand">AI TalenTech Labs</span>
+    </div>
+  ))}
+  <div class="news-body">
+    <div class="news-meta">
+      <span class={`news-tag cat-${d.category}`}>{CATEGORIES[d.category].label}</span>
+      {d.draft && <span class="news-draft">草稿</span>}
+      <time datetime={isoDate(d.date)}>{formatDate(d.date)}</time>
+    </div>
+
+    <h3>{d.title}</h3>
+
+    {d.category === 'media' && d.source && <p class="news-sub">{d.source}</p>}
+
+    {d.category === 'release' && d.product && (
+      <p class="news-sub">
+        {productName(d.product)}{d.version && <span class="news-version">{d.version}</span>}
+      </p>
+    )}
+
+    {d.category === 'event' && d.event_start && (
+      <p class="news-sub news-event">
+        <span
+          class={`event-status s-${eventStatus}`}
+          data-start={eventStart}
+          data-end={eventEnd}
+        >{statusLabel[eventStatus!]}</span>
+        <span>{formatRange(d.event_start, d.event_end)}{d.location && `・${d.location}`}</span>
+      </p>
+    )}
+
+    <p class="news-summary">{d.summary}</p>
+
+    {actionLabel && (
+      <span class="news-action">
+        {actionLabel}
+        {link!.external ? (
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        ) : (
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        )}
+      </span>
+    )}
+  </div>
+</Tag>
+
+<style>
+  .news-card {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+    height: 100%;
+  }
+  .news-card.is-static:hover {
+    border-color: var(--border-hover);
+    transform: none;
+    box-shadow: none;
+  }
+  .news-card.hidden {
+    display: none;
+  }
+
+  .news-thumb {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--surface-2);
+  }
+  .news-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+  }
+  .news-card:hover .news-thumb img {
+    transform: scale(1.04);
+  }
+
+  .news-thumb {
+    position: relative;
+  }
+  .news-credit {
+    position: absolute;
+    right: 0.5rem;
+    bottom: 0.4rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 3px;
+    font-size: 0.65rem;
+    color: rgba(255, 255, 255, 0.85);
+    background: rgba(11, 17, 32, 0.6);
+  }
+
+  /* 預設縮圖（沒有 cover 時） */
+  .news-thumb-fallback {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    text-align: center;
+    color: var(--fb-color);
+    background:
+      radial-gradient(circle at 80% 15%, var(--fb-glow), transparent 55%),
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 22px 22px,
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 22px 22px,
+      var(--surface-2);
+    border-bottom: 1px solid var(--border);
+  }
+  .fb-event { --fb-color: var(--teal); --fb-glow: rgba(20, 184, 166, 0.22); }
+  .fb-media { --fb-color: var(--gold); --fb-glow: rgba(245, 158, 11, 0.22); }
+  .fb-release { --fb-color: var(--accent-light); --fb-glow: rgba(59, 130, 246, 0.24); }
+  .fb-announcement { --fb-color: var(--coral); --fb-glow: rgba(249, 115, 22, 0.22); }
+  .fb-icon {
+    transition: transform 0.4s;
+  }
+  .news-card:hover .fb-icon {
+    transform: scale(1.08);
+  }
+  .fb-label {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.4;
+  }
+  .fb-brand {
+    position: absolute;
+    right: 0.9rem;
+    bottom: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .news-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.5rem;
+    flex: 1;
+  }
+
+  .news-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .news-meta time {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .news-tag {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: 50px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .cat-media { background: rgba(245, 158, 11, 0.12); color: var(--gold); }
+  .cat-event { background: rgba(20, 184, 166, 0.12); color: var(--teal); }
+  .cat-release { background: rgba(59, 130, 246, 0.12); color: var(--accent-light); }
+  .cat-announcement { background: rgba(249, 115, 22, 0.12); color: var(--coral); }
+
+  .news-draft {
+    padding: 0.15rem 0.55rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #0B1120;
+    background: var(--gold-light);
+  }
+
+  .news-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+
+  .news-sub {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    font-weight: 500;
+  }
+  .news-version {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    padding: 0.05rem 0.5rem;
+    border-radius: 4px;
+    border: 1px solid var(--border-hover);
+    color: var(--accent-light);
+  }
+
+  .event-status {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.1rem 0.5rem;
+    border-radius: 4px;
+  }
+  .event-status.s-upcoming { background: var(--teal); color: #0B1120; }
+  .event-status.s-ongoing { background: var(--gold); color: #0B1120; }
+  .event-status.s-past { background: var(--surface-3); color: var(--text-muted); }
+
+  .news-summary {
+    color: var(--text-dim);
+    font-size: 0.88rem;
+    line-height: 1.75;
+    flex: 1;
+  }
+
+  .news-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--accent-light);
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: gap 0.3s;
+  }
+  .news-card:hover .news-action {
+    gap: 0.6rem;
+  }
+</style>
+
+<script>
+  // 依瀏覽當天（台灣時間）更新活動狀態，避免網站很久沒重新建置時狀態過期。
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei' }).format(new Date());
+  const labels = { upcoming: '即將舉行', ongoing: '進行中', past: '已結束' } as const;
+  document.querySelectorAll<HTMLElement>('.event-status[data-start]').forEach((el) => {
+    const start = el.dataset.start!;
+    const end = el.dataset.end || start;
+    const s = today < start ? 'upcoming' : today <= end ? 'ongoing' : 'past';
+    el.classList.remove('s-upcoming', 's-ongoing', 's-past');
+    el.classList.add(`s-${s}`);
+    el.textContent = labels[s];
+  });
+</script>

@@ -1,5 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
+import NewsCard from '../components/NewsCard.astro';
+import { getNews } from '../lib/news';
+
+const latestNews = (await getNews()).slice(0, 3);
 ---
 
 <Base title="首頁">
@@ -101,6 +105,26 @@ import Base from '../layouts/Base.astro';
       </div>
     </div>
   </section>
+
+  <!-- Latest News（來自 src/content/news；沒有任何動態時不顯示） -->
+  {latestNews.length > 0 && (
+    <section class="news-home">
+      <div class="container">
+        <div class="news-home-head">
+          <div>
+            <span class="section-label animate-on-scroll">Latest News</span>
+            <h2 class="section-title animate-on-scroll">最新動態</h2>
+          </div>
+          <a href="/news/" class="news-home-all animate-on-scroll">看全部動態 →</a>
+        </div>
+        <div class="news-home-grid">
+          {latestNews.map((entry) => (
+            <div class="animate-on-scroll"><NewsCard entry={entry} /></div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
   <!-- Content Hub -->
   <section class="content-hub">
@@ -552,6 +576,38 @@ import Base from '../layouts/Base.astro';
     justify-content: center;
     flex-wrap: wrap;
     position: relative;
+  }
+
+  /* ===== Latest News ===== */
+  .news-home {
+    padding-top: 0; /* 與上方「服務實績」同底色，避免兩段 padding 疊加 */
+  }
+  .news-home-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .news-home-head .section-title {
+    margin-bottom: 0;
+  }
+  .news-home-all {
+    color: var(--accent-light);
+    font-weight: 600;
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+  .news-home-all:hover {
+    color: var(--gold-light);
+  }
+  .news-home-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  @media (max-width: 900px) {
+    .news-home-grid { grid-template-columns: 1fr; }
   }
 
   /* ===== Scroll Animation ===== */

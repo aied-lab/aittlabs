@@ -92,6 +92,7 @@ const linkFor = (zhPath: string) =>
         <h4>{t.links}</h4>
         <a href={linkFor('/research/')}>{t.research}</a>
         <a href={linkFor('/insights/')}>{t.insights}</a>
+        {lang === 'zh' && <a href="/news/">最新動態</a>}
         <a href={linkFor('/about/')}>{t.about}</a>
         <a href={linkFor('/contact/')}>{t.contact}</a>
         <a href="https://aitti.online" target="_blank">{t.course_platform}</a>

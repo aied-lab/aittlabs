@@ -1,0 +1,150 @@
+---
+import Base from '../../layouts/Base.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import { getNews, CATEGORIES, type NewsCategory } from '../../lib/news';
+
+const items = await getNews();
+const counts = items.reduce<Partial<Record<NewsCategory, number>>>((acc, e) => {
+  acc[e.data.category] = (acc[e.data.category] ?? 0) + 1;
+  return acc;
+}, {});
+const usedCategories = (Object.keys(CATEGORIES) as NewsCategory[]).filter((c) => counts[c]);
+---
+
+<Base title="最新動態" description="AI TalenTech Labs 最新動態：媒體報導、活動消息、產品版本更新與公司公告。">
+  <link slot="head" rel="alternate" type="application/rss+xml" title="AI TalenTech Labs 最新動態" href="/news/rss.xml" />
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="section-label">News</span>
+      <h1>最新動態</h1>
+      <p>媒體報導、活動消息、產品版本更新與公司公告</p>
+    </div>
+  </section>
+
+  <section class="news-section">
+    <div class="container">
+      {usedCategories.length > 1 && (
+        <div class="filter-bar" role="toolbar" aria-label="依類別篩選">
+          <button class="filter-btn active" data-filter="all" aria-pressed="true">全部 <span>{items.length}</span></button>
+          {usedCategories.map((c) => (
+            <button class="filter-btn" data-filter={c} aria-pressed="false">
+              {CATEGORIES[c].label} <span>{counts[c]}</span>
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div class="news-grid">
+        {items.map((entry) => <NewsCard entry={entry} />)}
+      </div>
+
+      {items.length === 0 && (
+        <div class="empty-state">
+          <p>目前還沒有動態，敬請期待。</p>
+        </div>
+      )}
+
+      <p class="rss-hint">
+        <a href="/news/rss.xml">RSS 訂閱</a>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .news-section {
+    padding-top: 0;
+  }
+
+  .filter-bar {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .filter-btn {
+    padding: 0.5rem 1.25rem;
+    border-radius: 50px;
+    border: 1px solid var(--border-hover);
+    background: transparent;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .filter-btn span {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    opacity: 0.7;
+    margin-left: 0.2rem;
+  }
+  .filter-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent-light);
+  }
+  .filter-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 4rem 0;
+    color: var(--text-muted);
+  }
+
+  .rss-hint {
+    margin-top: 3rem;
+    text-align: center;
+    font-size: 0.82rem;
+  }
+  .rss-hint a {
+    color: var(--text-muted);
+  }
+  .rss-hint a:hover {
+    color: var(--accent-light);
+  }
+
+  @media (max-width: 768px) {
+    .news-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const cards = document.querySelectorAll<HTMLElement>('.news-card');
+
+  function apply(filter: string) {
+    buttons.forEach((b) => {
+      const on = b.dataset.filter === filter;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    cards.forEach((c) => c.classList.toggle('hidden', filter !== 'all' && c.dataset.category !== filter));
+  }
+
+  buttons.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter!;
+      apply(f);
+      history.replaceState(null, '', f === 'all' ? location.pathname : `#${f}`);
+    })
+  );
+
+  // 支援 /news/#media 這類網址直接開到某類別
+  const initial = location.hash.slice(1);
+  if (initial && document.querySelector(`.filter-btn[data-filter="${CSS.escape(initial)}"]`)) apply(initial);
+</script>
