@@ -11,6 +11,7 @@ const t = {
     products: '產品',
     consulting: '顧問',
     insights: '專欄',
+    news: '動態',
     research: '研究',
     about: '關於',
     contact: '聯絡我們',
@@ -22,6 +23,7 @@ const t = {
     products: 'Products',
     consulting: 'Consulting',
     insights: 'Insights',
+    news: 'News',
     research: 'Research',
     about: 'About',
     contact: 'Contact',
@@ -48,11 +50,17 @@ const links = [
   { href: linkFor('/consulting/'), label: t.consulting },
   { href: linkFor('/research/'), label: t.research },
   { href: linkFor('/insights/'), label: t.insights },
+  // 最新動態目前只有中文內容，英文版導覽列先不放
+  ...(lang === 'zh' ? [{ href: '/news/', label: t.news }] : []),
   { href: linkFor('/book/'), label: t.book },
   { href: linkFor('/about/'), label: t.about },
 ];
 
 const contactHref = linkFor('/contact/');
+
+// 首頁只在完全相符時反白；其他項目在其子頁（如 /news/某則/）也反白
+const isActive = (href: string) =>
+  href === '/' || href === '/en/' ? currentPath === href : currentPath.startsWith(href);
 
 const switcherTarget = (() => {
   if (lang === 'en') {
@@ -62,7 +70,7 @@ const switcherTarget = (() => {
 })();
 ---
 
-<nav id="navbar">
+<nav id="navbar" class:list={[{ "lang-en": lang === "en" }]}>
   <div class="nav-inner container">
     <a href={lang === 'en' ? '/en/' : '/'} class="nav-logo">
       <img src="/images/logo.png" alt="AITT Labs" class="logo-icon" width="40" height="40" />
@@ -76,7 +84,7 @@ const switcherTarget = (() => {
     </button>
     <div class="nav-links" id="navLinks">
       {links.map(link => (
-        <a href={link.href} class:list={[{ active: currentPath === link.href }]}>
+        <a href={link.href} class:list={[{ active: isActive(link.href) }]}>
           {link.label}
         </a>
       ))}
@@ -131,6 +139,7 @@ const switcherTarget = (() => {
     display: flex;
     flex-direction: column;
     line-height: 1.2;
+    white-space: nowrap;
   }
   .logo-text-en {
     font-family: var(--font-display);
@@ -155,6 +164,7 @@ const switcherTarget = (() => {
     font-weight: 500;
     transition: color 0.3s;
     letter-spacing: 0.01em;
+    white-space: nowrap;
   }
   .nav-links > a:hover,
   .nav-links > a.active {
@@ -216,7 +226,12 @@ const switcherTarget = (() => {
     border-radius: 2px;
     transition: all 0.3s;
   }
-  @media (max-width: 768px) {
+  /* 中等寬度：縮小間距，讓 9 個選項排得下 */
+  @media (max-width: 1150px) {
+    .nav-links { gap: 1.1rem; }
+  }
+  /* 1000px 以下改用漢堡選單（原本 768px，平板 / 小視窗會把文字擠成直排） */
+  @media (max-width: 1000px) {
     .mobile-toggle { display: flex; }
     .nav-links {
       display: none;
@@ -231,6 +246,23 @@ const switcherTarget = (() => {
       gap: 1rem;
     }
     .nav-links.open { display: flex; }
+  }
+  /* 英文標籤較長，1200px 以下就改用漢堡選單 */
+  @media (max-width: 1200px) {
+    #navbar.lang-en .mobile-toggle { display: flex; }
+    #navbar.lang-en .nav-links {
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: rgba(11, 17, 32, 0.97);
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--border);
+      gap: 1rem;
+    }
+    #navbar.lang-en .nav-links.open { display: flex; }
   }
 </style>
 
