@@ -17,7 +17,6 @@ export const PRODUCTS: Record<string, { name: string; href?: string }> = {
   icoach360: { name: 'iCoach360' },
   pptutor: { name: 'PPTutor' },
   systemaster: { name: 'Systemaster' },
-  flowmaster: { name: 'FlowMaster' },
   courstart: { name: 'Courstart.ai' },
 };
 

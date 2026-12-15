@@ -34,7 +34,7 @@ draft: true                 # true = 只在本機預覽看得到；確認後改�
 
 # ── category: release ──
 # product: g-rapx                # 必填；g-rapx 的更新會自動出現在 G-RapX 產品頁
-#                                # 其他：ai-interviewer / icoach360 / pptutor / systemaster / flowmaster / courstart
+#                                # 其他：ai-interviewer / icoach360 / pptutor / systemaster / courstart
 # version: v1.2.0
 ---
 
