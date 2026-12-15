@@ -15,6 +15,7 @@ export const PRODUCTS: Record<string, { name: string; href?: string }> = {
   'g-rapx': { name: 'G-RapX', href: '/products/g-rapx/' },
   'ai-interviewer': { name: 'AI Interviewer' },
   icoach360: { name: 'iCoach360' },
+  icoachgo: { name: 'iCoachGo' },
   pptutor: { name: 'PPTutor' },
   systemaster: { name: 'Systemaster' },
   courstart: { name: 'Courstart.ai' },
